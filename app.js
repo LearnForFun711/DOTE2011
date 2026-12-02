@@ -315,6 +315,29 @@
       </div>
     `).join('');
 
+    const casioEl = document.getElementById('casioTrickSection');
+    casioEl.innerHTML = `
+      <h3>🧮 <span class="en-only">${CASIO_TRICK.titleEn}</span> <span class="zh-only">${CASIO_TRICK.titleZh}</span></h3>
+      <p class="muted en-only">${CASIO_TRICK.subtitleEn}</p>
+      <p class="muted zh-only">${CASIO_TRICK.subtitleZh}</p>
+      <div style="margin-top:0.6rem; font-size:0.85rem; background:var(--primary-soft); color:var(--primary-text); padding:0.45rem 0.75rem; border-radius:8px; font-weight:600;">
+        ${CASIO_TRICK.dataPairs}
+      </div>
+      <div class="casio-steps">
+        ${CASIO_TRICK.steps.map(st => `
+          <div class="casio-step">
+            <div style="font-weight:700; font-size:0.95rem;">
+              <span class="en-only">${st.stepEn}</span>
+              <span class="zh-only"> · ${st.stepZh}</span>
+            </div>
+            <div><span class="casio-keys">${st.keys}</span></div>
+            <div class="en-only" style="font-size:0.88rem; margin-top:0.2rem;">${st.detailEn}</div>
+            <div class="zh-only" style="font-size:0.88rem; margin-top:0.2rem; color:var(--muted);">${st.detailZh}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
     const formEl = document.getElementById('formulasSection');
     formEl.innerHTML = FORMULAS.map(sec => `
       <div class="formula-card">

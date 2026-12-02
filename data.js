@@ -733,3 +733,48 @@ const WORKED_EXAMPLES = [
     ]
   }
 ];
+
+const CASIO_TRICK = {
+  titleEn: 'Casio fx-50FH II Shortcut: Simple Linear Regression (Practice Final Problem 5)',
+  titleZh: 'Casio fx-50FH II 計數機神技：線性迴歸免逐個計（以 Practice Final 第 5 題為例）',
+  subtitleEn: 'Enter the 8 pairs (x, y) ONCE in STAT → A+BX mode to get a, b, r, SST, SSE, s², s_b, and ŷ₀ in seconds!',
+  subtitleZh: '只需喺 STAT → A+BX 模式輸入 8 組 (x, y) 一次，唔洗逐個計殘差同平方和，幾秒鐘直接讀出所有中間數同答案！',
+  dataPairs: 'x (Size): 3, 4.5, 4.5, 5, 7, 7.5, 8, 8.5  |  y (Price): 5.2, 5.5, 6.2, 6.5, 6.9, 7.7, 8.0, 10',
+  steps: [
+    {
+      stepEn: 'Step 1: Enter Data Once',
+      stepZh: '步驟 1：進入統計線性迴歸模式並輸入資料',
+      keys: 'MODE → 3 (STAT) → 2 (A+BX)',
+      detailEn: 'Type all 8 X values and 8 Y values into the table (press = after each), then press AC.',
+      detailZh: '依序輸入 8 個 X 同 8 個 Y（每個按 = 確認），全部入完後按 AC 回到計算畫面。'
+    },
+    {
+      stepEn: 'Step 2: Read a, b, r Directly (Part a)',
+      stepZh: '步驟 2：直接讀出截距 a、斜率 b、相關係數 r（做完 Part a！）',
+      keys: 'SHIFT → 1 (STAT) → 5 (Reg)',
+      detailEn: '1: A = 2.7571 (intercept a) · 2: B = 0.7071 (slope b) · 3: r = 0.9108 (so R² = r² = 0.8295).',
+      detailZh: '按 1: A = 2.7571（截距 a）；按 2: B = 0.7071（斜率 b）；按 3: r = 0.9108（判定係數 R² = r² = 0.8295）。'
+    },
+    {
+      stepEn: 'Step 3: Get ∑(xᵢ−x̄)² & SST without Subtracting Means',
+      stepZh: '步驟 3：一秒拎 ∑(xᵢ−x̄)² 同 SST（唔洗逐個減平均數！）',
+      keys: 'SHIFT → 1 (STAT) → 4 (Var)',
+      detailEn: '2: x̄ = 6, 5: ȳ = 7. Use sample SD (4: xσn-1, 7: yσn-1): ∑(xᵢ−x̄)² = (n−1)·(xσn-1)² = 7 × (xσn-1)² = 28.0. SST = ∑(yᵢ−ȳ)² = 7 × (yσn-1)² = 16.8800. Also ∑(xᵢ−x̄)(yᵢ−ȳ) = B × 28 = 19.8.',
+      detailZh: '讀 2: x̄ = 6, 5: ȳ = 7。用樣本標準差：∑(xᵢ−x̄)² = (n−1)×(xσn-1)² = 7×(xσn-1)² = 28.0；SST = 7×(yσn-1)² = 16.8800。而 ∑(xᵢ−x̄)(yᵢ−ȳ) = B × 28 = 19.8（記住寫落答題紙拎步驟分！）。'
+    },
+    {
+      stepEn: 'Step 4: Get SSE, s², s_b WITHOUT Computing 8 Residuals eᵢ (Part b)',
+      stepZh: '步驟 4：免計 8 個殘差 eᵢ 直接出 SSE、s²、s_b（做完 Part b！）',
+      keys: 'SSE = SST × (1 − r²)',
+      detailEn: 'SSE = 16.88 × (1 − 0.9108²) = 2.8786 ⇒ s² = SSE/(n−2) = 2.8786/6 = 0.4798 ⇒ s_b = √(0.4798/28) = 0.1309 ⇒ t = 0.7071/0.1309 = 5.4022.',
+      detailZh: '直接用公式 SSE = SST×(1 − r²) = 16.88×(1 − 0.9108²) = 2.8786 ⇒ s² = 2.8786/6 = 0.4798 ⇒ s_b = √(0.4798/28) = 0.1309 ⇒ t = 5.4022！慳返大把時間！'
+    },
+    {
+      stepEn: 'Step 5: Predict ŷ₀ Directly at x₀ = 6 (Part c)',
+      stepZh: '步驟 5：直接出預測值 ŷ₀（Part c）',
+      keys: '6 → SHIFT → 1 → 5 (Reg) → 5 (ŷ) → =',
+      detailEn: 'Returns ŷ₀ = 7.0000 immediately. Then SE(ŷ₀) = √(0.4798) × √(1/8 + (6−6)²/28) = 0.2449 ⇒ 95% CI: 7.0000 ± 2.447(0.2449) = [6.4008, 7.5992].',
+      detailZh: '輸入 6 再撳 Reg 入面嘅 5: ŷ 即出 7.0000。再代入 SE(ŷ₀) = √0.4798 × √(1/8 + 0) = 0.2449 ⇒ 95% CI = [6.4008, 7.5992]。'
+    }
+  ]
+};
