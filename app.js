@@ -2,9 +2,10 @@
   let currentLang = 'both';
   let currentTopic = 'all';
   let searchQuery = '';
-  let quizMode = 'flashcard';
+  let quizMode = 'mcq';
   let quizTopic = 'all';
   let quizItems = [...SYMBOLS];
+  let mcqItems = [...ASSIGNMENT_QUIZ];
   let flashIndex = 0;
   let flashFlipped = false;
   let mcqIndex = 0;
@@ -48,7 +49,7 @@
   themeBtn.addEventListener('click', () => {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    themeBtn.textContent = isDark ? '🌙' : '☀️';
+    themeBtn.textContent = isDark ? 'Dark' : 'Light';
   });
 
   // Print
@@ -123,7 +124,7 @@
             <div class="zh-only" style="margin-top:0.25rem; color: var(--muted);">${s.meaningZh}</div>
           </div>
           <div class="symbol-confusion">
-            <strong>⚠️ </strong>
+            <strong>Note: </strong>
             <span class="en-only">${s.confusionEn}</span>
             <span class="zh-only"> ${s.confusionZh}</span>
           </div>
@@ -171,7 +172,9 @@
 
   function resetQuiz() {
     const pool = quizTopic === 'all' ? SYMBOLS : SYMBOLS.filter(s => s.topic === quizTopic);
+    const mcqPool = quizTopic === 'all' ? ASSIGNMENT_QUIZ : ASSIGNMENT_QUIZ.filter(q => q.topic === quizTopic);
     quizItems = shuffle(pool);
+    mcqItems = shuffle(mcqPool.length > 0 ? mcqPool : ASSIGNMENT_QUIZ);
     flashIndex = 0;
     flashFlipped = false;
     mcqIndex = 0;
@@ -215,10 +218,10 @@
         ` : `<div class="muted">What does this symbol mean? 這個符號代表什麼？</div>`}
       </div>
       <div class="flashcard-nav">
-        <button class="btn-secondary" id="prevCardBtn">← Prev 上一張</button>
+        <button class="btn-secondary" id="prevCardBtn">Prev 上一張</button>
         <button class="btn-primary" id="flipCardBtn">${flashFlipped ? 'Hide 隱藏' : 'Reveal 顯示答案'}</button>
-        <button class="btn-secondary" id="nextCardBtn">Next 下一張 →</button>
-        <button class="btn-secondary" id="shuffleCardBtn">🔀 Shuffle 洗牌</button>
+        <button class="btn-secondary" id="nextCardBtn">Next 下一張</button>
+        <button class="btn-secondary" id="shuffleCardBtn">Shuffle 洗牌</button>
       </div>
     `;
     renderMath(container);
@@ -245,33 +248,29 @@
 
   function renderMcq() {
     const container = document.getElementById('mcqContainer');
-    const item = quizItems[mcqIndex % quizItems.length];
-    const distractors = shuffle(SYMBOLS.filter(s => s.id !== item.id)).slice(0, 3);
-    const options = shuffle([item, ...distractors]);
+    const item = mcqItems[mcqIndex % mcqItems.length];
+    const options = shuffle(item.options);
     mcqLocked = false;
 
     container.innerHTML = `
       <div class="mcq-card">
-        <div class="muted">Question ${mcqIndex + 1} · Identify the symbol 選出符號的正確含義</div>
-        <div style="margin: 1rem 0; text-align:center;">
-          <span class="flashcard-symbol" style="display:inline-block;">$${item.symbol}$</span>
+        <span class="mcq-source-tag">${item.source} · Question ${(mcqIndex % mcqItems.length) + 1} / ${mcqItems.length}</span>
+        <div style="font-weight:600; font-size:0.98rem; margin-top:0.25rem;">
+          <div class="en-only">${item.questionEn}</div>
+          <div class="zh-only" style="margin-top:0.3rem; color:var(--muted); font-weight:500;">${item.questionZh}</div>
         </div>
         <div class="mcq-options">
-          ${options.map(opt => `
-            <button class="mcq-option" data-id="${opt.id}">
-              <strong class="en-only">${opt.nameEn}</strong>
-              <strong class="zh-only"> ${opt.nameZh}</strong>
-              <div class="muted" style="font-size:0.82rem; margin-top:0.2rem;">
-                <span class="en-only">${opt.meaningEn}</span>
-                <span class="zh-only"> ${opt.meaningZh}</span>
-              </div>
+          ${options.map((opt, idx) => `
+            <button class="mcq-option" data-correct="${opt.correct}">
+              <div><strong>(${String.fromCharCode(65 + idx)})</strong> <span class="en-only">${opt.processEn}</span></div>
+              <div class="zh-only" style="color:var(--muted); margin-top:0.2rem;">${opt.processZh}</div>
             </button>
           `).join('')}
         </div>
-        <div id="mcqFeedback" style="margin-top:0.9rem;"></div>
+        <div id="mcqFeedback" style="margin-top:0.9rem; font-size:0.9rem;"></div>
         <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:0.5rem;">
           <button class="btn-secondary" id="resetMcqBtn">Reset 重置</button>
-          <button class="btn-primary" id="nextMcqBtn">Next Question 下一題 →</button>
+          <button class="btn-primary" id="nextMcqBtn">Next Question 下一題</button>
         </div>
       </div>
     `;
@@ -282,23 +281,23 @@
         if (mcqLocked) return;
         mcqLocked = true;
         mcqAnswered++;
-        const isCorrect = btn.dataset.id === item.id;
+        const isCorrect = btn.dataset.correct === 'true';
         if (isCorrect) {
           mcqScore++;
           btn.classList.add('correct');
         } else {
           btn.classList.add('wrong');
-          container.querySelector(`.mcq-option[data-id="${item.id}"]`).classList.add('correct');
+          container.querySelector('.mcq-option[data-correct="true"]').classList.add('correct');
         }
         updateScoreBox();
         document.getElementById('mcqFeedback').innerHTML = isCorrect
-          ? '<span style="color:var(--success-text); font-weight:700;">✅ Correct! 答對了！</span>'
-          : `<span style="color:var(--danger-text); font-weight:700;">❌ Correct answer: ${item.nameEn} (${item.nameZh})</span>`;
+          ? '<span style="color:var(--success-text); font-weight:600;">Correct. 計算過程與答案正確。</span>'
+          : '<span style="color:var(--danger-text); font-weight:600;">Incorrect. 已標示正確的計算過程與答案。</span>';
       });
     });
 
     document.getElementById('nextMcqBtn').addEventListener('click', () => {
-      mcqIndex = (mcqIndex + 1) % quizItems.length;
+      mcqIndex = (mcqIndex + 1) % mcqItems.length;
       renderMcq();
     });
     document.getElementById('resetMcqBtn').addEventListener('click', resetQuiz);
@@ -309,15 +308,15 @@
     const trapsEl = document.getElementById('trapsSection');
     trapsEl.innerHTML = EXAM_TRAPS.map(t => `
       <div class="trap-card">
-        <h3>🚨 Trap #${t.num}: <span class="en-only">${t.titleEn}</span> <span class="zh-only">${t.titleZh}</span></h3>
+        <h3>Trap #${t.num}: <span class="en-only">${t.titleEn}</span> <span class="zh-only">${t.titleZh}</span></h3>
         <p class="en-only" style="margin:0.25rem 0; font-size:0.88rem;">${t.bodyEn}</p>
-        <p class="zh-only" style="margin:0.25rem 0; font-size:0.88rem;">${t.bodyZh}</p>
+        <p class="zh-only" style="margin:0.25rem 0; font-size:0.88rem; color:var(--muted);">${t.bodyZh}</p>
       </div>
     `).join('');
 
     const casioEl = document.getElementById('casioTrickSection');
     casioEl.innerHTML = `
-      <h3>🧮 <span class="en-only">${CASIO_TRICK.titleEn}</span> <span class="zh-only">${CASIO_TRICK.titleZh}</span></h3>
+      <h3><span class="en-only">${CASIO_TRICK.titleEn}</span> <span class="zh-only">${CASIO_TRICK.titleZh}</span></h3>
       <p class="muted en-only">${CASIO_TRICK.subtitleEn}</p>
       <p class="muted zh-only">${CASIO_TRICK.subtitleZh}</p>
       <div style="margin-top:0.6rem; font-size:0.85rem; background:var(--primary-soft); color:var(--primary-text); padding:0.45rem 0.75rem; border-radius:8px; font-weight:600;">
@@ -361,13 +360,13 @@
     container.innerHTML = `
       <div class="table-tools">
         <div class="lookup-box">
-          <h3 style="margin-top:0;">🔍 Interactive Z-Score Calculator / 標準常態機率計算</h3>
+          <h3 style="margin-top:0;">Interactive Z-Score Calculator / 標準常態機率計算</h3>
           <label class="muted" for="zInput">Enter z (e.g. 1.96, -0.50):</label>
           <input type="number" step="0.01" id="zInput" class="search-input" value="1.96" style="margin-top:0.4rem;" />
           <div id="zResult" class="lookup-result"></div>
         </div>
         <div class="lookup-box">
-          <h3 style="margin-top:0;">⚡ Quick Z Critical Values / 常用 Z 臨界值</h3>
+          <h3 style="margin-top:0;">Quick Z Critical Values / 常用 Z 臨界值</h3>
           <ul style="margin:0; padding-left:1.1rem; font-size:0.9rem;">
             <li><strong>90% CI</strong> (2-sided α=0.10 / 1-sided α=0.05): <code>z = 1.645</code></li>
             <li><strong>95% CI</strong> (2-sided α=0.05 / 1-sided α=0.025): <code>z = 1.960</code></li>
@@ -456,34 +455,30 @@
   // Render GitHub Share Guide
   function renderShareGuide() {
     const el = document.getElementById('shareSection');
-    const cmds = `git init
-git add .
-git commit -m "Add DOTE 2011 bilingual cheat sheet website"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/dote2011-cheatsheet.git
-git push -u origin main`;
+    const copyNotesCmd = `mkdir -p /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet/notes
+cp "/Users/taimanchan/Desktop/大學所需資料/DOTE2011"/*.pdf /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet/notes/
+cd /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet
+git add notes && git commit -m "Add original course notes and PDFs" && git push`;
 
     el.innerHTML = `
-      <h3 style="margin-top:0;">Step 1: Create a New Repository on GitHub / 在 GitHub 建立新 Repository</h3>
-      <p>Go to <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> and create a public repository (e.g. <code>dote2011-cheatsheet</code>).</p>
-
-      <h3>Step 2: Push Your Files / 上傳檔案到 GitHub</h3>
-      <pre class="code-block"><code id="gitCmdCode">${cmds}</code></pre>
-      <button class="btn-primary" id="copyGitBtn" style="margin-top:0.5rem;">📋 Copy Git Commands 複製指令</button>
+      <h3 style="margin-top:0;">Upload Original Notes (Raw PDFs) to GitHub / 上載原始 PDF 筆記到 GitHub</h3>
+      <p>To keep your original lecture slides, assignments, and cheat sheet PDF as raw downloadable files in the <code>notes/</code> folder on GitHub (rather than converting them into web pages), run these commands in Terminal:</p>
+      <pre class="code-block"><code>${copyNotesCmd}</code></pre>
+      <button class="btn-primary" id="copyGitBtn" style="margin-top:0.5rem;">Copy Commands 複製指令</button>
       <span id="copyMsg" style="margin-left:0.6rem; color:var(--success-text); font-weight:600;"></span>
 
-      <h3 style="margin-top:1.25rem;">Step 3: Enable GitHub Pages (Free Website Link!) / 開啟免費網頁連結</h3>
+      <h3 style="margin-top:1.5rem;">GitHub Pages Live Site / 開啟網頁分享連結</h3>
       <ol>
-        <li>Open your repository on GitHub → <strong>Settings</strong> → <strong>Pages</strong>.</li>
+        <li>Open <a href="https://github.com/LearnForFun711/DOTE2011" target="_blank" rel="noopener">github.com/LearnForFun711/DOTE2011</a> → <strong>Settings</strong> → <strong>Pages</strong>.</li>
         <li>Under <strong>Branch</strong>, select <code>main</code> and <code>/ (root)</code>, then click <strong>Save</strong>.</li>
-        <li>Wait ~1 minute — GitHub gives you a public URL like <code>https://YOUR_USERNAME.github.io/dote2011-cheatsheet/</code> to share with your classmates!</li>
+        <li>Share <code>https://learnforfun711.github.io/DOTE2011/</code> with classmates. Original PDFs will also be browsable in the <code>notes/</code> folder on GitHub.</li>
       </ol>
     `;
 
     document.getElementById('copyGitBtn').addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(cmds);
-        document.getElementById('copyMsg').textContent = 'Copied! 已複製！';
+        await navigator.clipboard.writeText(copyNotesCmd);
+        document.getElementById('copyMsg').textContent = 'Copied. 已複製。';
       } catch {
         document.getElementById('copyMsg').textContent = 'Please select and copy manually.';
       }

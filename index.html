@@ -29,18 +29,18 @@
           <button class="lang-btn" data-lang="zh">繁體中文</button>
           <button class="lang-btn" data-lang="en">English</button>
         </div>
-        <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode / 切換深色模式" aria-label="Toggle Dark Mode">🌙</button>
-        <button id="printBtn" class="btn-secondary" title="Print / Save PDF">🖨️ <span data-i18n="printBtn">Print / PDF</span></button>
+        <button id="themeToggle" class="icon-btn" title="Toggle Dark Mode / 切換深色模式" aria-label="Toggle Dark Mode">Dark</button>
+        <button id="printBtn" class="btn-secondary" title="Print / Save PDF"><span data-i18n="printBtn">Print / PDF</span></button>
       </div>
     </div>
 
     <nav class="container nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="symbols" role="tab">🔤 <span data-i18n="tabSymbols">Symbol Decoder 符號字典</span></button>
-      <button class="nav-tab" data-tab="quiz" role="tab">🧠 <span data-i18n="tabQuiz">Flashcards & Quiz 記憶測驗</span></button>
-      <button class="nav-tab" data-tab="formulas" role="tab">📐 <span data-i18n="tabFormulas">Formulas & Traps 公式與陷阱</span></button>
-      <button class="nav-tab" data-tab="tables" role="tab">📊 <span data-i18n="tabTables">Z & t Tables 查表工具</span></button>
-      <button class="nav-tab" data-tab="examples" role="tab">📝 <span data-i18n="tabExamples">Worked Examples 實戰例題</span></button>
-      <button class="nav-tab" data-tab="share" role="tab">🚀 <span data-i18n="tabShare">GitHub Share 分享</span></button>
+      <button class="nav-tab active" data-tab="symbols" role="tab"><span data-i18n="tabSymbols">Symbols 符號字典</span></button>
+      <button class="nav-tab" data-tab="quiz" role="tab"><span data-i18n="tabQuiz">Quiz 實戰測驗</span></button>
+      <button class="nav-tab" data-tab="formulas" role="tab"><span data-i18n="tabFormulas">Formulas &amp; Casio 公式與重點</span></button>
+      <button class="nav-tab" data-tab="tables" role="tab"><span data-i18n="tabTables">Tables 查表</span></button>
+      <button class="nav-tab" data-tab="examples" role="tab"><span data-i18n="tabExamples">Examples 例題</span></button>
+      <button class="nav-tab" data-tab="share" role="tab"><span data-i18n="tabShare">Notes &amp; GitHub 筆記與分享</span></button>
     </nav>
   </header>
 
@@ -61,7 +61,7 @@
       </div>
 
       <div class="confused-banner">
-        <strong>⚠️ <span data-i18n="confusedTitle">Most Confused Pairs (考試最易撈亂符號):</span></strong>
+        <strong><span data-i18n="confusedTitle">Commonly Confused Pairs (易混淆符號對比):</span></strong>
         <span data-i18n="confusedList">
           <code>μ</code> vs <code>x̄</code> (Population vs Sample Mean) ·
           <code>σ²</code> vs <code>s²</code> (Population vs Sample Variance) ·
@@ -78,12 +78,12 @@
     <section id="tab-quiz" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="quizHeading">Symbol Flashcards & Quiz 符號記憶測驗</h2>
-          <p class="muted" data-i18n="quizDesc">Test yourself on symbol meanings before the exam! Filter by topic or practice everything.</p>
+          <h2 data-i18n="quizHeading">Assignment Practice &amp; Symbol Recall 習題實戰與符號測驗</h2>
+          <p class="muted" data-i18n="quizDesc">Assignment-based questions list both calculation steps and results so you can practice without a calculator.</p>
         </div>
         <div class="quiz-mode-switch">
-          <button class="mode-btn active" data-quiz-mode="flashcard" data-i18n="flashcardMode">Flashcards 翻轉卡</button>
-          <button class="mode-btn" data-quiz-mode="mcq" data-i18n="mcqMode">Multiple Choice 選擇題</button>
+          <button class="mode-btn active" data-quiz-mode="mcq" data-i18n="mcqMode">Assignment Quiz 習題過程選擇</button>
+          <button class="mode-btn" data-quiz-mode="flashcard" data-i18n="flashcardMode">Symbol Cards 符號翻轉卡</button>
         </div>
       </div>
 
@@ -92,8 +92,8 @@
         <div class="quiz-score" id="quizScoreBox">Score: 0 / 0</div>
       </div>
 
-      <div id="flashcardContainer" class="quiz-stage"></div>
-      <div id="mcqContainer" class="quiz-stage hidden"></div>
+      <div id="mcqContainer" class="quiz-stage"></div>
+      <div id="flashcardContainer" class="quiz-stage hidden"></div>
     </section>
 
     <!-- TAB 3: FORMULAS & TRAPS -->
@@ -132,12 +132,12 @@
       <div id="examplesSection" class="examples-list"></div>
     </section>
 
-    <!-- TAB 6: GITHUB SHARE -->
+    <!-- TAB 6: NOTES & GITHUB SHARE -->
     <section id="tab-share" class="tab-panel">
       <div class="panel-header">
         <div>
-          <h2 data-i18n="shareHeading">Push to GitHub & Share with Classmates 推上 GitHub 分享比同學</h2>
-          <p class="muted" data-i18n="shareDesc">This site is 100% static HTML/CSS/JS — zero build step needed. Push it to GitHub and enable GitHub Pages in 1 minute.</p>
+          <h2 data-i18n="shareHeading">Original Notes (PDF) &amp; GitHub Sharing 原始筆記與分享</h2>
+          <p class="muted" data-i18n="shareDesc">Upload your original PDF notes directly to GitHub (as raw PDFs) and enable GitHub Pages to share the cheat sheet.</p>
         </div>
       </div>
       <div id="shareSection" class="share-card"></div>

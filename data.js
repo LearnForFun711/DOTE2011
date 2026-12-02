@@ -778,3 +778,296 @@ const CASIO_TRICK = {
     }
   ]
 };
+
+const ASSIGNMENT_QUIZ = [
+  {
+    id: 'q_hw1_p1',
+    topic: 'descriptive',
+    source: 'Assignment 1 · Problem 1',
+    questionEn: 'A population has n = 8 data points: 7, 5, 1, 0, 4, 0, 8, 0. Which process and result correctly gives the population mean μ and population variance σ²?',
+    questionZh: '某母體共有 n = 8 筆數據：7, 5, 1, 0, 4, 0, 8, 0。以下哪一個計算過程與結果正確求得母體平均數 μ 與母體變異數 σ²？',
+    options: [
+      {
+        correct: true,
+        processEn: 'μ = 25/8 = 3.125; divide squared deviations by N = 8: σ² = (1/8)∑(xᵢ − 3.125)² = 9.6094',
+        processZh: 'μ = 25/8 = 3.125；母體變異數分母用 N = 8：σ² = (1/8)∑(xᵢ − 3.125)² = 9.6094'
+      },
+      {
+        correct: false,
+        processEn: 'μ = 25/8 = 3.125; divide squared deviations by N − 1 = 7: σ² = (1/7)∑(xᵢ − 3.125)² = 10.9821',
+        processZh: 'μ = 25/8 = 3.125；分母用 N − 1 = 7：σ² = (1/7)∑(xᵢ − 3.125)² = 10.9821'
+      },
+      {
+        correct: false,
+        processEn: 'μ = 25/5 = 5.000 (ignoring zeros); σ² = (1/5)∑(xᵢ − 5)² = 6.0000',
+        processZh: 'μ = 25/5 = 5.000（略去三個 0）；σ² = (1/5)∑(xᵢ − 5)² = 6.0000'
+      },
+      {
+        correct: false,
+        processEn: 'μ = 25/8 = 3.125; take absolute deviations instead of squaring: σ² = (1/8)∑|xᵢ − 3.125| = 2.6875',
+        processZh: 'μ = 25/8 = 3.125；取絕對值而非平方：σ² = (1/8)∑|xᵢ − 3.125| = 2.6875'
+      }
+    ]
+  },
+  {
+    id: 'q_hw1_p3d',
+    topic: 'probability',
+    source: 'Assignment 1 · Problem 3(d)',
+    questionEn: 'Bag A has 3 white and 2 black balls; Bag B has 1 white and 2 black balls. A bag is chosen at random (50/50) and one white ball is drawn. What is P(Bag A | White)?',
+    questionZh: 'A 袋有 3 白 2 黑，B 袋有 1 白 2 黑。隨機選一袋（各 1/2）抽出一球結果為白球。求該白球來自 A 袋的條件機率 P(A | W)？',
+    options: [
+      {
+        correct: true,
+        processEn: 'Bayes: [P(W|A)P(A)] / [P(W|A)P(A) + P(W|B)P(B)] = (0.6×0.5) / (0.6×0.5 + (1/3)×0.5) = 9/14 ≈ 0.6429',
+        processZh: '貝氏定理：(0.6×0.5) / (0.6×0.5 + (1/3)×0.5) = 0.3 / 0.4667 = 9/14 ≈ 0.6429'
+      },
+      {
+        correct: false,
+        processEn: 'Pool all balls together (4 white out of 8 total): P(A | W) = 3/4 = 0.7500',
+        processZh: '將兩袋所有白球直接合併（共 4 白球，A 袋佔 3 粒）：P(A | W) = 3/4 = 0.7500'
+      },
+      {
+        correct: false,
+        processEn: 'Use P(W | A) directly: 3 / (3 + 2) = 0.6000',
+        processZh: '直接用 A 袋抽白球機率 P(W | A)：3 / (3 + 2) = 0.6000'
+      },
+      {
+        correct: false,
+        processEn: 'Multiply P(W | A) × P(A) without normalizing: (3/5) × (1/2) = 0.3000',
+        processZh: '只計分子 P(W | A) × P(A) 而無除以總白球機率：(3/5) × (1/2) = 0.3000'
+      }
+    ]
+  },
+  {
+    id: 'q_hw1_p3e',
+    topic: 'probability',
+    source: 'Assignment 1 · Problem 3(e)',
+    questionEn: '10% of a population has a disease (D). Test sensitivity P(+ | D) = 0.90, false positive P(+ | Dᶜ) = 0.20. Find P(D | +).',
+    questionZh: '某疾病盛行率 P(D) = 0.10。檢測真陽性率 P(+ | D) = 0.90，偽陽性率 P(+ | Dᶜ) = 0.20。求檢測呈陽性時確實患病的機率 P(D | +)？',
+    options: [
+      {
+        correct: true,
+        processEn: 'P(D|+) = (0.90×0.10) / (0.90×0.10 + 0.20×0.90) = 0.09 / (0.09 + 0.18) = 1/3 ≈ 0.3333',
+        processZh: 'P(D|+) = (0.90×0.10) / (0.90×0.10 + 0.20×0.90) = 0.09 / 0.27 = 1/3 ≈ 0.3333'
+      },
+      {
+        correct: false,
+        processEn: 'Assume P(D | +) = P(+ | D) = 0.9000',
+        processZh: '將條件機率對調，直接當 P(D | +) = P(+ | D) = 0.9000'
+      },
+      {
+        correct: false,
+        processEn: 'Forget P(Dᶜ) = 0.90 in denominator: 0.09 / (0.09 + 0.20) = 0.3103',
+        processZh: '分母漏乘健康比例 P(Dᶜ) = 0.90：0.09 / (0.09 + 0.20) = 0.3103'
+      },
+      {
+        correct: false,
+        processEn: 'Subtract false positive from sensitivity: 0.90 − 0.20 = 0.7000',
+        processZh: '直接將真陽性減偽陽性：0.90 − 0.20 = 0.7000'
+      }
+    ]
+  },
+  {
+    id: 'q_hw2_p1b',
+    topic: 'rv',
+    source: 'Assignment 2 · Problem 1(b)',
+    questionEn: 'Stock A has E[A] = 1.9 and Var(A) = 1.89. Portfolio 1 holds 2 shares of Stock A (2A). What is Var(2A)?',
+    questionZh: '股票 A 的期望值 E[A] = 1.9，變異數 Var(A) = 1.89。投資組合 1 持有 2 股股票 A（即 2A），其變異數 Var(2A) 為何？',
+    options: [
+      {
+        correct: true,
+        processEn: 'Var(aX) = a²Var(X) ⇒ Var(2A) = 2² × 1.89 = 4 × 1.89 = 7.56',
+        processZh: '變異數係數要平方 Var(aX) = a²Var(X) ⇒ Var(2A) = 2² × 1.89 = 7.56'
+      },
+      {
+        correct: false,
+        processEn: 'Linear scaling: Var(2A) = 2 × Var(A) = 2 × 1.89 = 3.78',
+        processZh: '直接線性乘 2：Var(2A) = 2 × 1.89 = 3.78'
+      },
+      {
+        correct: false,
+        processEn: 'Square the variance itself: Var(2A) = 1.89² = 3.5721',
+        processZh: '將變異數自己平方：1.89² = 3.5721'
+      },
+      {
+        correct: false,
+        processEn: 'Treat 2 shares as independent draws A₁ + A₂: Var(A₁) + Var(A₂) = 1.89 + 1.89 = 3.78',
+        processZh: '誤當成兩隻獨立股票相加：1.89 + 1.89 = 3.78'
+      }
+    ]
+  },
+  {
+    id: 'q_hw2_p4',
+    topic: 'rv',
+    source: 'Assignment 2 · Problem 4(b) & (e)',
+    questionEn: 'Customers arrive via Poisson(λ = 2/min). What is P(at least 3 customers in 1 min), and what is P(no arrival in min 2 | no arrival in min 1)?',
+    questionZh: '顧客按 Poisson(λ = 2/分鐘) 抵達。求 (i) 1 分鐘內至少 3 人抵達的機率，及 (ii) 已知第 1 分鐘無人，第 2 分鐘亦無人抵達的機率？',
+    options: [
+      {
+        correct: true,
+        processEn: '(i) 1 − e⁻²(1 + 2 + 2²/2) = 1 − 5e⁻² ≈ 0.3233; (ii) Memoryless: P(T > 2 | T > 1) = P(T > 1) = e⁻² ≈ 0.1353',
+        processZh: '(i) 1 − [P(0)+P(1)+P(2)] = 1 − 5e⁻² ≈ 0.3233；(ii) 指數無記憶性：P(T > 2 | T > 1) = P(T > 1) = e⁻² ≈ 0.1353'
+      },
+      {
+        correct: false,
+        processEn: '(i) 1 − [P(0)+P(1)+P(2)+P(3)] = 1 − (19/3)e⁻² ≈ 0.1429; (ii) P(T > 2) = e⁻⁴ ≈ 0.0183',
+        processZh: '(i) 多減了 P(3)：1 − (19/3)e⁻² ≈ 0.1429；(ii) 直接計 P(T > 2) = e⁻⁴ ≈ 0.0183'
+      },
+      {
+        correct: false,
+        processEn: '(i) P(X = 3) = (e⁻²·2³)/3! ≈ 0.1804; (ii) 1 − e⁻² ≈ 0.8647',
+        processZh: '(i) 只計剛好 3 人 P(X = 3) ≈ 0.1804；(ii) 用錯 1 − e⁻² ≈ 0.8647'
+      },
+      {
+        correct: false,
+        processEn: '(i) 1 − e⁻²(1 + 2) = 1 − 3e⁻² ≈ 0.5940; (ii) e⁻² ≈ 0.1353',
+        processZh: '(i) 漏減 P(2)：1 − 3e⁻² ≈ 0.5940；(ii) e⁻² ≈ 0.1353'
+      }
+    ]
+  },
+  {
+    id: 'q_hw2_p5b',
+    topic: 'sampling',
+    source: 'Assignment 2 · Problem 5(b)',
+    questionEn: 'Salary ~ N(1, 1²) ($M). A sample of n = 16 employees is taken. Find P(X̄ > 0.8).',
+    questionZh: '公司員工年薪服從 N(1, 1²)（百萬）。隨機抽取 n = 16 人，求樣本平均年薪 X̄ > 0.8 百萬的機率？',
+    options: [
+      {
+        correct: true,
+        processEn: 'SE = σ/√n = 1/√16 = 0.25 ⇒ z = (0.8 − 1)/0.25 = −0.80 ⇒ P(Z > −0.80) = Φ(0.80) = 0.7881',
+        processZh: '標準誤 SE = 1/√16 = 0.25 ⇒ z = (0.8 − 1)/0.25 = −0.80 ⇒ P(Z > −0.80) = Φ(0.80) = 0.7881'
+      },
+      {
+        correct: false,
+        processEn: 'Forgot √n (used σ = 1): z = (0.8 − 1)/1 = −0.20 ⇒ Φ(0.20) = 0.5793',
+        processZh: '忘記除以 √n（直接用 σ = 1）：z = (0.8 − 1)/1 = −0.20 ⇒ Φ(0.20) = 0.5793'
+      },
+      {
+        correct: false,
+        processEn: 'Computed left tail P(Z < −0.80) instead of right tail: Φ(−0.80) = 0.2119',
+        processZh: '方向搞錯，計咗左尾 P(Z < −0.80) = 0.2119'
+      },
+      {
+        correct: false,
+        processEn: 'Divided by n = 16 instead of √n = 4: SE = 1/16 = 0.0625 ⇒ z = −3.20 ⇒ 0.9993',
+        processZh: '誤將標準差除以 n = 16 而非 √n = 4：z = −3.20 ⇒ 0.9993'
+      }
+    ]
+  },
+  {
+    id: 'q_hw3_p1',
+    topic: 'ht',
+    source: 'Assignment 3 · Problem 1',
+    questionEn: 'H₀: μ = 30 vs H₁: μ ≠ 30 at α = 0.05. Given n = 169, x̄ = 29, known σ = 26. Find the test statistic, p-value, and decision.',
+    questionZh: '檢定 H₀: μ = 30 vs H₁: μ ≠ 30（α = 0.05）。已知 n = 169, x̄ = 29, σ = 26。求檢定統計量、p-value 及結論？',
+    options: [
+      {
+        correct: true,
+        processEn: 'z = (29−30)/(26/√169) = −0.50; two-sided p = 2·P(Z ≥ 0.50) = 2(1 − 0.6915) = 0.6171 > 0.05 ⇒ Fail to reject H₀',
+        processZh: 'z = (29−30)/(26/13) = −0.50；雙尾 p = 2×(1 − 0.6915) = 0.6171 > 0.05 ⇒ 無法拒絕 H₀'
+      },
+      {
+        correct: false,
+        processEn: 'z = −0.50; forgot to double for two-sided test: p = P(Z ≤ −0.50) = 0.3085 > 0.05 ⇒ Fail to reject H₀',
+        processZh: 'z = −0.50；雙尾檢定漏乘 2：p = 0.3085 > 0.05 ⇒ 無法拒絕 H₀'
+      },
+      {
+        correct: false,
+        processEn: 'z = −0.50; used 1 − p incorrectly: p = 0.6915 > 0.05 ⇒ Fail to reject H₀',
+        processZh: 'z = −0.50；直接取 Φ(0.50) = 0.6915 當作 p-value'
+      },
+      {
+        correct: false,
+        processEn: 'Used t-test with df = 168 and forgot √169: t = −1/26 = −0.0385 ⇒ Fail to reject H₀',
+        processZh: '已知 σ 卻用 t 檢定且漏除 √169：t = −1/26 = −0.0385'
+      }
+    ]
+  },
+  {
+    id: 'q_hw3_p2a',
+    topic: 'ht',
+    source: 'Assignment 3 · Problem 2(a)',
+    questionEn: 'Paired GPA differences (n = 10, D = Year3 − Year4) have D̄ = 0.2440, s_D² = 0.09112. Test H₀: μ_D = 0 vs H₁: μ_D > 0 at α = 0.05 (t₉,₀.₀₅ = 1.833).',
+    questionZh: '成對 GPA 差異（n = 10）算得 D̄ = 0.2440, s_D² = 0.09112。檢定 H₀: μ_D = 0 vs H₁: μ_D > 0（α = 0.05, t₉,₀.₀₅ = 1.833）：',
+    options: [
+      {
+        correct: true,
+        processEn: 'df = 9, SE = √(0.09112/10) = 0.0955 ⇒ t = 0.2440 / 0.0955 = 2.556 > 1.833 ⇒ Reject H₀',
+        processZh: 'df = 9, SE = √(0.09112/10) = 0.0955 ⇒ t = 0.2440 / 0.0955 = 2.556 > 1.833 ⇒ 拒絕 H₀'
+      },
+      {
+        correct: false,
+        processEn: 'Forgot to take square root of s_D²: t = 0.2440 / (0.09112/10) = 26.78 > 1.833 ⇒ Reject H₀',
+        processZh: '忘記將變異數 s_D² 開方：t = 0.2440 / (0.09112/10) = 26.78'
+      },
+      {
+        correct: false,
+        processEn: 'Used two-sided critical value t₉,₀.₀₂₅ = 2.262 for a one-sided test: 2.556 > 2.262 ⇒ Reject H₀',
+        processZh: '單尾檢定錯用雙尾臨界值 t₉,₀.₀₂₅ = 2.262'
+      },
+      {
+        correct: false,
+        processEn: 'Forgot /√10 in SE: t = 0.2440 / √0.09112 = 0.808 < 1.833 ⇒ Fail to reject H₀',
+        processZh: '標準誤忘記除以 √10：t = 0.2440 / √0.09112 = 0.808 < 1.833 ⇒ 無法拒絕 H₀'
+      }
+    ]
+  },
+  {
+    id: 'q_hw3_p4',
+    topic: 'regression',
+    source: 'Assignment 3 · Problem 4',
+    questionEn: 'Central Café regression (n = 8): ∑(xᵢ−x̄)(yᵢ−ȳ) = 6.85, ∑(xᵢ−x̄)² = 7.0, SSE = 0.085536. Test H₀: β = 0 vs H₁: β > 0 at α = 0.05 (t₆,₀.₀₅ = 1.943).',
+    questionZh: '中環咖啡店迴歸（n = 8）：∑(xᵢ−x̄)(yᵢ−ȳ) = 6.85, ∑(xᵢ−x̄)² = 7.0, SSE = 0.085536。檢定 H₀: β = 0 vs H₁: β > 0（α = 0.05, t₆,₀.₀₅ = 1.943）：',
+    options: [
+      {
+        correct: true,
+        processEn: 'b = 6.85/7.0 = 0.9786; s² = 0.085536/(8−2) = 0.0143; s_b = √(0.0143/7) = 0.0451 ⇒ t = 0.9786/0.0451 = 21.68 > 1.943 ⇒ Reject H₀',
+        processZh: 'b = 6.85/7.0 = 0.9786；s² = 0.085536/(8−2) = 0.0143；s_b = √(0.0143/7) = 0.0451 ⇒ t = 21.68 > 1.943 ⇒ 拒絕 H₀'
+      },
+      {
+        correct: false,
+        processEn: 'Used df = n−1 = 7 for s²: s² = 0.085536/7 = 0.0122; s_b = √(0.0122/7) = 0.0418 ⇒ t = 23.42',
+        processZh: '錯用 df = n−1 = 7 計 s²：s² = 0.085536/7 = 0.0122 ⇒ t = 23.42'
+      },
+      {
+        correct: false,
+        processEn: 'Divided s² by n = 8 instead of ∑(xᵢ−x̄)² = 7: s_b = √(0.0143/8) = 0.0422 ⇒ t = 23.18',
+        processZh: '計 s_b 時分母誤用 n = 8 而非 ∑(xᵢ−x̄)² = 7：s_b = √(0.0143/8) = 0.0422'
+      },
+      {
+        correct: false,
+        processEn: 'Used s directly without dividing by ∑(xᵢ−x̄)²: s_b = √0.0143 = 0.1194 ⇒ t = 8.20',
+        processZh: '計 s_b 時忘記除以 ∑(xᵢ−x̄)² = 7：s_b = √0.0143 = 0.1194 ⇒ t = 8.20'
+      }
+    ]
+  },
+  {
+    id: 'q_pf_p5c',
+    topic: 'ci',
+    source: 'Practice Final · Problem 5(c)',
+    questionEn: 'HK Property regression (n = 8, df = 6): ŷ₀ = 7.0000 at x₀ = x̄ = 6, s² = 0.4798, ∑(xᵢ−x̄)² = 28. Construct the 95% CI for the EXPECTED (mean) price.',
+    questionZh: '香港樓價迴歸（n = 8, df = 6）：x₀ = x̄ = 6 時 ŷ₀ = 7.0000, s² = 0.4798。求「平均預期樓價」的 95% 信賴區間（t₆,₀.₀₂₅ = 2.447）：',
+    options: [
+      {
+        correct: true,
+        processEn: 'Mean CI (no +1): SE = √0.4798 × √(1/8 + 0) = 0.2449 ⇒ 7.0000 ± 2.447(0.2449) = [6.4008, 7.5992]',
+        processZh: '平均反應 CI（無 +1）：SE = √0.4798 × √(1/8 + 0) = 0.2449 ⇒ 7.0000 ± 2.447(0.2449) = [6.4008, 7.5992]'
+      },
+      {
+        correct: false,
+        processEn: 'Added +1 inside √ (used Individual PI instead of Mean CI): SE = √0.4798 × √(1 + 1/8) = 0.7347 ⇒ [5.2022, 8.7978]',
+        processZh: '誤用個別預測 PI（根號內多加了 1）：SE = √0.4798 × √(1 + 1/8) = 0.7347 ⇒ [5.2022, 8.7978]'
+      },
+      {
+        correct: false,
+        processEn: 'Used Z critical value 1.96 instead of t₆,₀.₀₂₅ = 2.447: 7.0000 ± 1.96(0.2449) = [6.5200, 7.4800]',
+        processZh: '錯用 Z 臨界值 1.96 而非 t₆,₀.₀₂₅ = 2.447：7.0000 ± 1.96(0.2449) = [6.5200, 7.4800]'
+      },
+      {
+        correct: false,
+        processEn: 'Used df = n−1 = 7 (t₇,₀.₀₂₅ = 2.365): 7.0000 ± 2.365(0.2449) = [6.4208, 7.5792]',
+        processZh: '錯用 df = n−1 = 7（t₇,₀.₀₂₅ = 2.365）：[6.4208, 7.5792]'
+      }
+    ]
+  }
+];
