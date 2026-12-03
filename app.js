@@ -455,34 +455,21 @@
   // Render GitHub Share Guide
   function renderShareGuide() {
     const el = document.getElementById('shareSection');
-    const copyNotesCmd = `mkdir -p /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet/notes
-cp "/Users/taimanchan/Desktop/大學所需資料/DOTE2011"/*.pdf /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet/notes/
-cd /Users/taimanchan/.gemini/antigravity/scratch/dote2011-cheatsheet
-git add notes && git commit -m "Add original course notes and PDFs" && git push`;
-
     el.innerHTML = `
-      <h3 style="margin-top:0;">Upload Original Notes (Raw PDFs) to GitHub / 上載原始 PDF 筆記到 GitHub</h3>
-      <p>To keep your original lecture slides, assignments, and cheat sheet PDF as raw downloadable files in the <code>notes/</code> folder on GitHub (rather than converting them into web pages), run these commands in Terminal:</p>
-      <pre class="code-block"><code>${copyNotesCmd}</code></pre>
-      <button class="btn-primary" id="copyGitBtn" style="margin-top:0.5rem;">Copy Commands 複製指令</button>
-      <span id="copyMsg" style="margin-left:0.6rem; color:var(--success-text); font-weight:600;"></span>
+      <h3 style="margin-top:0;">Official Unified Open-Book Final Cheatsheet (PDF) / 統一期末考筆記 (原始 PDF)</h3>
+      <p>The 14-page Unified Open-Book Final Exam Cheatsheet &amp; Problem-Lookup Guide is stored as a raw PDF in <code>notes/</code>:</p>
+      <p style="margin: 0.75rem 0 1.25rem;">
+        <a class="btn-primary" href="./notes/DOTE_2011_Unified_Open_Book_Final_Cheatsheet.pdf" target="_blank" rel="noopener" style="text-decoration:none; display:inline-block;">
+          Open / Download PDF (DOTE_2011_Unified_Open_Book_Final_Cheatsheet.pdf)
+        </a>
+      </p>
 
-      <h3 style="margin-top:1.5rem;">GitHub Pages Live Site / 開啟網頁分享連結</h3>
-      <ol>
-        <li>Open <a href="https://github.com/LearnForFun711/DOTE2011" target="_blank" rel="noopener">github.com/LearnForFun711/DOTE2011</a> → <strong>Settings</strong> → <strong>Pages</strong>.</li>
-        <li>Under <strong>Branch</strong>, select <code>main</code> and <code>/ (root)</code>, then click <strong>Save</strong>.</li>
-        <li>Share <code>https://learnforfun711.github.io/DOTE2011/</code> with classmates. Original PDFs will also be browsable in the <code>notes/</code> folder on GitHub.</li>
-      </ol>
+      <h3>GitHub Repository &amp; Live Site / GitHub 分享連結</h3>
+      <ul>
+        <li>Repository: <a href="https://github.com/LearnForFun711/DOTE2011" target="_blank" rel="noopener">https://github.com/LearnForFun711/DOTE2011</a></li>
+        <li>GitHub Pages: Enable in <strong>Settings → Pages</strong> (<code>main</code> / <code>/ (root)</code>) to share <code>https://learnforfun711.github.io/DOTE2011/</code> with classmates.</li>
+      </ul>
     `;
-
-    document.getElementById('copyGitBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(copyNotesCmd);
-        document.getElementById('copyMsg').textContent = 'Copied. 已複製。';
-      } catch {
-        document.getElementById('copyMsg').textContent = 'Please select and copy manually.';
-      }
-    });
   }
 
   // Boot
